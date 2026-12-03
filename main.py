@@ -19,7 +19,7 @@ def main():
     assert "comb" in ENTRY.lower(), "ENTRY must name the product (comb)"
     assert "$2" in ENTRY, "ENTRY must give the price ($2)"
     assert "  " not in ENTRY, "ENTRY must contain no double spaces"
-    assert len(ENTRY.encode("utf-8")) == 131, "ENTRY must encode to exactly 131 UTF-8 bytes"
+    assert len(ENTRY.encode("utf-8")) == 131, f"ENTRY must encode to exactly 131 UTF-8 bytes, got {len(ENTRY.encode('utf-8'))}"
 
     output_path = "/output/entry.txt"
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
